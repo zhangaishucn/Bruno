@@ -1,0 +1,18 @@
+info:
+  name: 列举数据流
+  type: http
+  seq: 5
+
+http:
+  method: GET
+  url: "{{base_url}}/api/automation/v2/dags"
+  headers:
+    - name: X-Business-Domain
+      value: bd_public
+  auth: inherit
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5

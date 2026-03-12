@@ -1,0 +1,49 @@
+info:
+  name: 批量上传文件
+  type: http
+  seq: 1
+
+http:
+  method: post
+  url: https://mineru.net/api/v4/file-urls/batch
+  headers:
+    - name: authorization
+      value: Bearer {{mineru_token}}
+    - name: content-type
+      value: application/json
+  body:
+    type: json
+    data: |-
+      {
+        "is_ocr": false,
+        "enable_formula": true,
+        "enable_table": true,
+        "model_version": "vlm",
+        "language": null,
+        "is_chem": false,
+        "files": [
+          {
+            "name": "example.pdf",
+            "data_id": "{{$randomUUID}}",
+            "page_ranges": ""
+          }
+        ]
+      }
+  auth: inherit
+
+runtime:
+  actions:
+    - type: set-variable
+      phase: after-response
+      selector:
+        expression: res.body.data.file_urls[0]
+        method: jsonq
+      variable:
+        name: file_url
+        scope: runtime
+
+settings:
+  encodeUrl: false
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5

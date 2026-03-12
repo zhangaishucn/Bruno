@@ -1,0 +1,15 @@
+info:
+  name: 运行数据流
+  type: http
+  seq: 2
+
+http:
+  method: POST
+  url: "{{base_url}}/api/automation/v1/run-instance/{{dag_id}}"
+  auth: inherit
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5

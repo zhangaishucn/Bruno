@@ -1,0 +1,17 @@
+info:
+  name: 上传文件数据
+  type: http
+  seq: 2
+
+http:
+  method: PUT
+  url: "{{file_url}}"
+  body:
+    type: file
+  auth: inherit
+
+settings:
+  encodeUrl: false
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5

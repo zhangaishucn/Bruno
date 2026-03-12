@@ -1,0 +1,6 @@
+name: dev
+variables:
+  - name: base_url
+    value: http://localhost:8680
+  - name: mineru_token
+    value: eyJ0eXBlIjoiSldUIiwiYWxnIjoiSFM1MTIifQ.eyJqdGkiOiIxODcwMDAxNiIsInJvbCI6IlJPTEVfUkVHSVNURVIiLCJpc3MiOiJPcGVuWExhYiIsImlhdCI6MTc3MjY4Nzk2MiwiY2xpZW50SWQiOiJsa3pkeDU3bnZ5MjJqa3BxOXgydyIsInBob25lIjoiIiwib3BlbklkIjpudWxsLCJ1dWlkIjoiYjA2MGFhYWEtNGRlNi00MzU5LWEzOGEtZDlmZmNkNDFmY2Q3IiwiZW1haWwiOiIiLCJleHAiOjE3ODA0NjM5NjJ9.HnjaIBAaEjPBOhAbr0Q44911ElfV2KUYzhnSEB9w8UcVaFEH32EeH9kcybnavq4x0P1iqJfKci5ibgccLhe03w

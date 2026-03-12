@@ -1,0 +1,7 @@
+info:
+  name: flow-automation
+  type: folder
+  seq: 1
+
+request:
+  auth: inherit

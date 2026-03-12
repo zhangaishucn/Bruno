@@ -1,0 +1,74 @@
+info:
+  name: 创建数据流
+  type: http
+  seq: 1
+
+http:
+  method: POST
+  url: "{{base_url}}/api/automation/v1/data-flow/flow"
+  headers:
+    - name: X-Business-Domain
+      value: bd_public
+  body:
+    type: json
+    data: |-
+      {
+        "title": "test_{{$timestamp}}",
+        "steps": [
+          {
+            "id": "0",
+            "operator": "@trigger/form",
+            "parameters": {
+              "fields": []
+            }
+          },
+          {
+            "id": "1",
+            "operator": "@internal/text/join",
+            "parameters": {
+              "texts": [
+                "hello",
+                "world"
+              ],
+              "separator": " "
+            }
+          },
+          {
+            "id": "2",
+            "operator": "@content/file_parse",
+            "parameters": {
+              "source_type": "url",
+              "url": "http://192.168.36.29:6081/D%3A/Downloads/Gringotts-73107164-060326-1357-7098.pdf?_t={{$timestamp}}",
+              "filename": "example.pdf",
+              "slice_vector": "slice"
+            }
+          }
+        ],
+        "trigger_config": {
+          "operator": "@trigger/manual",
+          "dataSource": {
+            "operator": "",
+            "parameters": {
+              "accessorid": "00000000-0000-0000-0000-000000000000"
+            }
+          }
+        }
+      }
+  auth: inherit
+
+runtime:
+  actions:
+    - type: set-variable
+      phase: after-response
+      selector:
+        expression: res.body.id
+        method: jsonq
+      variable:
+        name: dag_id
+        scope: runtime
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
